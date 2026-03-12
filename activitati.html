@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<title>Fizică clasa a VI-a – Activități</title>
+
+<style>
+
+body{
+font-family:"Segoe UI", Arial, sans-serif;
+background-color:#f4f7fb;
+margin:30px;
+line-height:1.6;
+color:#222;
+}
+
+.container{
+max-width:900px;
+margin:auto;
+background:white;
+padding:40px;
+border-radius:10px;
+box-shadow:0 0 12px rgba(0,0,0,0.08);
+}
+
+h1{
+color:#1c4a7a;
+text-align:center;
+}
+
+h2{
+color:#2d6aa0;
+border-bottom:2px solid #e0e6ef;
+padding-bottom:5px;
+}
+
+.menu{
+text-align:center;
+margin-bottom:25px;
+}
+
+.menu a{
+text-decoration:none;
+margin:0 12px;
+padding:8px 14px;
+background:#4a90e2;
+color:white;
+border-radius:6px;
+font-weight:bold;
+}
+
+.menu a:hover{
+background:#2d6aa0;
+}
+
+.exercise{
+background:#f9f9f9;
+padding:15px;
+border-left:5px solid #999;
+margin:15px 0;
+}
+
+.button{
+background:#4a90e2;
+color:white;
+border:none;
+padding:10px 20px;
+font-size:15px;
+border-radius:6px;
+cursor:pointer;
+margin:10px;
+}
+
+.button:hover{
+background:#2d6aa0;
+}
+
+.corect{
+border:2px solid #2ecc71;
+background:#eafaf1;
+}
+
+.gresit{
+border:2px solid #e74c3c;
+background:#fdecea;
+}
+
+.buttons{
+text-align:center;
+margin-top:30px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="menu">
+<a href="index.html">📘 Lecție</a>
+<a href="activitati.html">✏️ Activități</a>
+<a href="experimente.html">🔬 Experimente</a>
+<a href="exercitii_probleme.html">🧠 Exerciții</a>
+<a href="simulare.html">🧪 Simulare</a>
+</div>
+
+<h1>Activități de învățare</h1>
+
+<h2>Activitatea 1</h2>
+
+<div class="exercise">
+
+<p>Observă situațiile și spune dacă apare inerția:</p>
+
+<ol>
+
+<li id="q1">
+O minge se oprește după ce lovește un perete.<br>
+<label><input type="radio" name="q1" value="0"> Da</label>
+<label><input type="radio" name="q1" value="1"> Nu</label>
+</li>
+
+<li id="q2">
+Un skateboard continuă să se deplaseze după ce nu mai este împins.<br>
+<label><input type="radio" name="q2" value="1"> Da</label>
+<label><input type="radio" name="q2" value="0"> Nu</label>
+</li>
+
+<li id="q3">
+Pasagerii dintr-un autobuz se înclină înainte atunci când acesta frânează brusc.<br>
+<label><input type="radio" name="q3" value="1"> Da</label>
+<label><input type="radio" name="q3" value="0"> Nu</label>
+</li>
+
+<li id="q4">
+Praful se desprinde din covor atunci când covorul este scuturat.<br>
+<label><input type="radio" name="q4" value="1"> Da</label>
+<label><input type="radio" name="q4" value="0"> Nu</label>
+</li>
+
+<li id="q5">
+O carte rămâne aproape pe loc când tragi repede foaia de hârtie de sub ea.<br>
+<label><input type="radio" name="q5" value="1"> Da</label>
+<label><input type="radio" name="q5" value="0"> Nu</label>
+</li>
+
+<li id="q6">
+Un obiect aflat pe bordul unei mașini se deplasează înainte când mașina frânează.<br>
+<label><input type="radio" name="q6" value="1"> Da</label>
+<label><input type="radio" name="q6" value="0"> Nu</label>
+</li>
+
+<li id="q7">
+Un corp aflat în mișcare tinde să își continue mișcarea.<br>
+<label><input type="radio" name="q7" value="1"> Da</label>
+<label><input type="radio" name="q7" value="0"> Nu</label>
+</li>
+
+</ol>
+
+</div>
+
+<h2>Activitatea 2</h2>
+
+<div class="exercise">
+
+<ol>
+
+<li>
+Inerția este proprietatea corpurilor de a-și păstra starea de
+<input type="text" id="a1">
+</li>
+
+<li>
+Pentru a schimba <input type="text" id="a2"> unui corp trebuie să acționeze o forță.
+</li>
+
+<li>
+Un corp aflat în repaus tinde să rămână în
+<input type="text" id="a3">
+</li>
+
+<li>
+Un corp aflat în mișcare tinde să își continue
+<input type="text" id="a4">
+</li>
+
+<li>
+Schimbarea stării de mișcare a unui corp se produce sub acțiunea unei
+<input type="text" id="a5">
+</li>
+
+<li>
+Cu cât masa unui corp este mai
+<input type="text" id="a6">
+, cu atât inerția este mai mare.
+</li>
+
+<li>
+Inerția este o proprietate a tuturor
+<input type="text" id="a7">
+</li>
+
+</ol>
+
+</div>
+
+<div class="buttons">
+
+<button class="button" onclick="verifica()">
+Verifică răspunsurile
+</button>
+
+<button class="button" onclick="resetTest()">
+Încearcă din nou
+</button>
+
+</div>
+
+</div>
+
+<script>
+
+function verifica(){
+
+for(let i=1;i<=7;i++){
+
+let q=document.getElementById("q"+i)
+let r=document.querySelector('input[name="q'+i+'"]:checked')
+
+if(r && r.value=="1"){
+q.classList.add("corect")
+}else{
+q.classList.add("gresit")
+}
+
+}
+
+function check(id,cond){
+let el=document.getElementById(id)
+let v=el.value.toLowerCase()
+
+if(cond(v)){
+el.classList.add("corect")
+}else{
+el.classList.add("gresit")
+}
+
+}
+
+check("a1",v=>v.includes("repaus")||v.includes("misc"))
+check("a2",v=>v.includes("misc"))
+check("a3",v=>v.includes("repaus"))
+check("a4",v=>v.includes("misc"))
+check("a5",v=>v.includes("fort"))
+check("a6",v=>v.includes("mare"))
+check("a7",v=>v.includes("corp"))
+
+}
+
+function resetTest(){
+
+location.reload()
+
+}
+
+</script>
+
+</body>
+</html>
